@@ -39,4 +39,15 @@ public class GlobalExceptionHandler {
             message
     );
 }
+
+    @ExceptionHandler(IdempotencyConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleIdempotencyConflict(
+            IdempotencyConflictException exception) {
+
+        return new ErrorResponse(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage()
+        );
+    }
 }

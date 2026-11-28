@@ -1,7 +1,9 @@
 package com.yash.paymentplatform.provider;
-import org.springframework.stereotype.Service;
-import com.yash.paymentplatform.provider.dto.ProviderRequest;
+import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+import com.yash.paymentplatform.provider.dto.ProviderRequest;
 @Service
 public class ProviderService {
 
@@ -25,4 +27,8 @@ public class ProviderService {
                     new RuntimeException("Provider not found with id: " + id));
     
     }
+
+    public List<Provider> getAllProviders() {
+    return providerRepository.findAll();
+}
 }

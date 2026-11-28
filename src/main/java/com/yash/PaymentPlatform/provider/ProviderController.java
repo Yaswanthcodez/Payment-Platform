@@ -1,5 +1,7 @@
 package com.yash.paymentplatform.provider;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -37,6 +39,18 @@ public class ProviderController {
             provider.getName(),
             provider.getStatus()
         );
+}
+
+    @GetMapping("/api/v1/providers")
+    public List<ProviderResponse> getAllProviders() {
+        return ProviderService.getAllProviders()
+            .stream()
+            .map(provider -> new ProviderResponse(
+                    provider.getId(),
+                    provider.getName(),
+                    provider.getStatus()
+            ))
+            .toList();
 }
 
     

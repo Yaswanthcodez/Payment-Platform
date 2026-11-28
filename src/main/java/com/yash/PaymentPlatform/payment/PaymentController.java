@@ -15,9 +15,11 @@ import jakarta.validation.Valid;
 public class PaymentController {
 
     private final PaymentService paymentService;
+    private final PaymentWorkflowService paymentWorkflowService;
 
-    public PaymentController(PaymentService paymentService) {
+    public PaymentController(PaymentService paymentService, PaymentWorkflowService paymentWorkflowService) {
         this.paymentService = paymentService;
+        this.paymentWorkflowService = paymentWorkflowService;
     }
 
     @PostMapping("/api/v1/payments")
@@ -25,7 +27,7 @@ public class PaymentController {
             @Valid @RequestBody PaymentRequest request,
             @RequestHeader("Idempotency-Key") String idempotencyKey) {
 
-        Payment payment = paymentService.createPayment(request,idempotencyKey);
+        Payment payment = paymentWorkflowService.completeWorkflow(request, idempotencyKey);
 
         return new PaymentResponse(
                 payment.getId(),

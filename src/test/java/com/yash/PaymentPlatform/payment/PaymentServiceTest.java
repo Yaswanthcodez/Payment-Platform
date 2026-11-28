@@ -36,10 +36,12 @@ class PaymentServiceTest {
         paymentRequest.setAmount(10000L);
         paymentRequest.setCurrency("INR");
 
-        Payment firstPayment=paymentService.createPayment(paymentRequest, idempotencyKey);
-        Payment SecondPayment=paymentService.createPayment(paymentRequest, idempotencyKey);
+        CreatePaymentResult firstResult=paymentService.createPayment(paymentRequest, idempotencyKey);
+        CreatePaymentResult replayResult=paymentService.createPayment(paymentRequest, idempotencyKey);
 
-        assertEquals(firstPayment.getId(),SecondPayment.getId());
+        assertEquals(firstResult.payment().getId(), replayResult.payment().getId());
+        assertEquals(true, firstResult.created());
+        assertEquals(false, replayResult.created());
         assertEquals(1,paymentRepository.countByMerchant_IdAndIdempotencyKey(merchant.getId(),idempotencyKey));        
 }
     @Test
@@ -59,8 +61,9 @@ class PaymentServiceTest {
         paymentRequest2.setCurrency("INR");
 
 
-        Payment firstPayment=paymentService.createPayment(paymentRequest1, idempotencyKey);
+        CreatePaymentResult firstPayment=paymentService.createPayment(paymentRequest1, idempotencyKey);
         assertThrows(IdempotencyConflictException.class,()->{paymentService.createPayment(paymentRequest2, idempotencyKey);});
 
     }
+
 }

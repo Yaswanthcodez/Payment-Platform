@@ -1,7 +1,10 @@
 package com.yash.paymentplatform.merchant;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
-import com.yash.paymentplatform.merchant.dto.MerchantRequest;
+
 import com.yash.paymentplatform.common.exceptions.MerchantNotFoundException;
+import com.yash.paymentplatform.merchant.dto.MerchantRequest;
 @Service
 public class MerchantService {
     private final MerchantRepository merchantRepository;
@@ -20,5 +23,8 @@ public class MerchantService {
         return merchantRepository.findById(id)
         .orElseThrow(() -> new MerchantNotFoundException(id));
         
+}
+    public List<Merchant> getAllMerchants() {
+    return merchantRepository.findAll();
 }
 }

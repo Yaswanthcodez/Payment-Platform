@@ -23,17 +23,16 @@ public class PaymentService {
         this.merchantRepository = merchantRepository;
     }
 
-    public Payment createPayment(PaymentRequest request,String idempotencyKey) {
+    public CreatePaymentResult createPayment(PaymentRequest request,String idempotencyKey) {
     Optional<Payment> existingPayment=paymentRepository.findByMerchant_IdAndIdempotencyKey(request.getMerchantId(),idempotencyKey);
     if(existingPayment.isPresent()){
         Payment paymentExist=existingPayment.get();
         if(!((paymentExist.getAmount()).equals( request.getAmount()))||!((paymentExist.getCurrency()).equals(request.getCurrency()))){
             throw new IdempotencyConflictException();
         }
-        return paymentExist;
+        return new CreatePaymentResult(paymentExist, false);
     }
 
-    
     Merchant merchant = merchantRepository.findById(request.getMerchantId())
             .orElseThrow(() -> new MerchantNotFoundException(request.getMerchantId()));
 
@@ -43,8 +42,8 @@ public class PaymentService {
     payment.setCurrency(request.getCurrency());
     payment.setStatus(PaymentStatus.CREATED);
     payment.setIdempotencyKey(idempotencyKey);
-    return paymentRepository.save(payment);
-
+    payment = paymentRepository.save(payment);
+    return new CreatePaymentResult(payment,true);
     }
 
     public Payment getPayment(Long id) {

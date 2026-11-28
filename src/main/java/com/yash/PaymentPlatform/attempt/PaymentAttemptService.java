@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.yash.paymentplatform.payment.Payment;
 import com.yash.paymentplatform.payment.PaymentRepository;
 import com.yash.paymentplatform.provider.Provider;
+import com.yash.paymentplatform.provider.ProviderExecutionOutcome;
 
 
 @Service
@@ -37,6 +38,11 @@ public class PaymentAttemptService{
     public PaymentAttempt updateStatus(PaymentAttempt paymentAttempt,PaymentAttemptStatus paymentAttemptStatus){
         paymentAttempt.setStatus(paymentAttemptStatus);       
         return paymentAttemptRepository.save(paymentAttempt);   
+    }
+
+    public PaymentAttempt updateOutcome(PaymentAttempt paymentAttempt,ProviderExecutionOutcome outcome){
+        paymentAttempt.setOutcome(outcome);
+        return paymentAttemptRepository.save(paymentAttempt);
     }
 
 

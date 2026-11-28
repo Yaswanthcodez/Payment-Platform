@@ -4,5 +4,6 @@ public enum PaymentAttemptStatus {
     INITIATED,
     PROCESSING,
     SUCCEEDED,
-    FAILED
+    FAILED,
+    UNKNOWN
 }
